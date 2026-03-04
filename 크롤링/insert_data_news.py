@@ -1,12 +1,17 @@
 import mysql.connector
 import json
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+import json
 
 # MySQL 연결 설정
 db_config = {
-    'host': 'localhost',  # MySQL 서버 호스트
-    'user': 'root',       # MySQL 사용자명
-    'password': 'gusdn7447!',  # MySQL 비밀번호
-    'database': '소공'  # 사용할 데이터베이스 이름
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'user': os.getenv('DB_USER', 'root'),
+    'password': os.getenv('DB_PASSWORD', ''),
+    'database': os.getenv('DB_DATABASE', '소공')
 }
 
 # MySQL 연결

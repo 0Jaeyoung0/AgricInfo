@@ -6,6 +6,11 @@ import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
 import mysql.connector
+import os
+from dotenv import load_dotenv
+from pickle import load
+
+load_dotenv()
 from pickle import load
 
 
@@ -314,10 +319,10 @@ def add_dates_to_output(output, dates):
 
 if __name__ == '__main__':
     db_connection = mysql.connector.connect(
-        host="localhost",  # 데이터베이스 서버
-        user="root",  # 사용자명
-        password="0000",  # 비밀번호
-        database="소공",  # 데이터베이스 이름
+        host=os.getenv('DB_HOST', 'localhost'),
+        user=os.getenv('DB_USER', 'root'),
+        password=os.getenv('DB_PASSWORD', ''),
+        database=os.getenv('DB_DATABASE', '소공'),
         collation='utf8mb4_general_ci'
     )
 

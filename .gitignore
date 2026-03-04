@@ -1,5 +1,3 @@
-confidence.js
-maria.js
 # dependencies
 /node_modules
 /.pnp
@@ -21,3 +19,11 @@ maria.js
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+.env
+.env*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
